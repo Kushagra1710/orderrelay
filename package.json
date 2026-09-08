@@ -1,0 +1,31 @@
+{
+  "name": "orderrelay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A TypeScript starter for a simulated order and webhook service",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/main.ts",
+    "dev": "node --env-file=.env --watch src/main.ts",
+    "test": "node --test",
+    "migrate": "node --env-file=.env src/migrate.ts",
+    "register": "node --env-file=.env src/register.ts",
+    "receiver": "node --env-file=.env src/receiver-main.ts",
+    "worker": "node --env-file=.env src/worker.ts",
+    "typecheck": "tsc",
+    "test:integration": "INTEGRATION=1 node --test test/integration/*.test.ts"
+  },
+  "dependencies": {
+    "good-webhooks": "^1.0.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}
